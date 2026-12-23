@@ -126,12 +126,7 @@ export async function submitWaitlist(payload: WaitlistPayload): Promise<Waitlist
   }
 
   const configuredEndpoint = (import.meta.env.VITE_WAITLIST_ENDPOINT ?? '').trim();
-  const endpoint =
-    configuredEndpoint.length > 0
-      ? configuredEndpoint
-      : import.meta.env.PROD
-        ? '/api/waitlist'
-        : '';
+  const endpoint = configuredEndpoint.length > 0 ? configuredEndpoint : '/api/waitlist';
 
   if (endpoint.length > 0) {
     // Allow same-origin relative API paths (/api/...) or strict HTTPS URLs only.
@@ -175,6 +170,23 @@ export async function submitWaitlist(payload: WaitlistPayload): Promise<Waitlist
           currentBook: currentBook || '',
         }),
       });
+
+      // Only fall back to the local mock during dev when no API key / server route is active.
+      if (
+        import.meta.env.DEV &&
+        configuredEndpoint.length === 0 &&
+        (response.status === 503 || response.status === 404)
+      ) {
+        await new Promise((resolve) => {
+          window.setTimeout(resolve, 600);
+        });
+        persistSessionHash(emailHash);
+        return {
+          ok: true,
+          status: 'subscribed',
+          maskedEmail,
+        };
+      }
 
       let data: { ok?: boolean; status?: string; message?: string } | null = null;
       try {

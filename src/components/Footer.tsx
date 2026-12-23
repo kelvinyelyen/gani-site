@@ -9,9 +9,9 @@ interface FooterProps {
 
 export function Footer({ theme, onToggleTheme }: FooterProps) {
   return (
-    <footer className="border-t border-[var(--hairline)] bg-[var(--bg)] px-6 py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row">
-        <div className="flex items-center gap-3">
+    <footer className="border-t border-[var(--hairline)] bg-[var(--bg)] px-6 py-7 sm:py-8">
+      <div className="mx-auto flex max-w-6xl flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <GaniLogo className="h-[15px]" />
           <span className="text-[15px] font-semibold tracking-[-0.025em] text-[var(--ink)]">
             Gánì

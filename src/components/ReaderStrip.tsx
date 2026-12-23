@@ -142,7 +142,7 @@ export function ReaderStrip() {
             <div
               role="group"
               aria-label="Reader typeface"
-              className="flex flex-wrap items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--surface)] p-1"
+              className="inline-flex w-fit max-w-full flex-nowrap items-center gap-0.5 overflow-x-auto rounded-full border border-[var(--hairline)] bg-[var(--surface)] p-1 no-scrollbar sm:gap-1"
             >
               {READER_FONTS.map((item) => {
                 const isActive = readerFont === item.id;
@@ -152,7 +152,7 @@ export function ReaderStrip() {
                     type="button"
                     onClick={() => setReaderFont(item.id)}
                     aria-pressed={isActive}
-                    className={`cursor-pointer rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors ${
+                    className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11.5px] font-medium transition-colors sm:px-3 sm:text-[12px] ${
                       isActive
                         ? 'bg-[var(--bg)] text-[var(--ink)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
                         : 'text-[var(--muted)] hover:text-[var(--ink)]'
