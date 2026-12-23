@@ -254,7 +254,7 @@ export function Hero({
 
       {/* Foreground */}
       <div className="relative z-20 mx-auto flex max-w-2xl flex-col items-center text-center">
-        <h1 className="text-[clamp(2.35rem,4.8vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.038em] text-[var(--ink)]">
+        <h1 className="text-[clamp(2.75rem,5.8vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.044em] text-[var(--ink)]">
           <span className="block overflow-hidden pb-0.5">
             <span className="hero-line-inner block">Your books,</span>
           </span>
