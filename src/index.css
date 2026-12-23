@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --ink: #111827;
+  --muted: #6b7280;
+  --hairline: #eeeef2;
+  --accent: #b45309;
+  --accent-soft: #c68b59;
+  --pill-bg: #111827;
+  --pill-fg: #ffffff;
+  --phone-bg: #ffffff;
+  --phone-surface: #f7f7f9;
+  --phone-bezel: #27272a;
+  --phone-rim: #52525b;
+  --phone-shadow: 0 38px 80px -24px rgba(17, 24, 39, 0.24),
+    0 12px 26px -12px rgba(17, 24, 39, 0.12);
+}
+
+.dark {
+  --bg: #121212;
+  --surface: #181818;
+  --ink: #f5f5f5;
+  --muted: #8e8e8e;
+  --hairline: #262626;
+  --accent: #e2b768;
+  --accent-soft: #f6ead2;
+  --pill-bg: #f5f5f5;
+  --pill-fg: #121212;
+  --phone-bg: #121212;
+  --phone-surface: #1b1b1d;
+  --phone-bezel: #2c2c2e;
+  --phone-rim: #525257;
+  --phone-shadow: 0 42px 92px -22px rgba(0, 0, 0, 0.72),
+    0 14px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--ink) 14%, transparent);
+  color: var(--ink);
+}
+
+/* Typography helpers */
+.font-ui {
+  font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Serif stacks are scoped solely to the Reader passage preview */
+.font-literata {
+  font-family: 'Literata', Georgia, Cambria, 'Times New Roman', serif;
+  font-optical-sizing: auto;
+}
+
+.font-merriweather {
+  font-family: 'Merriweather', Georgia, serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-original {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Liquid Glass Chrome — strictly scoped to floating navbar pill & in-phone floating chrome */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 10px 30px -10px rgba(17, 24, 39, 0.12);
+}
+
+.dark .liquid-glass {
+  background: rgba(28, 28, 30, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 32px -10px rgba(0, 0, 0, 0.55);
+}
+
+/* 3D Hardcover Book Anatomy */
+.book-scene {
+  perspective: 1100px;
+  perspective-origin: 50% 48%;
+}
+
+.book-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.book-face {
+  position: absolute;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-cover-groove {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.24) 0px,
+    rgba(0, 0, 0, 0.08) 5px,
+    rgba(255, 255, 255, 0.26) 7px,
+    rgba(0, 0, 0, 0.34) 10px,
+    rgba(255, 255, 255, 0.16) 13px,
+    rgba(0, 0, 0, 0) 20px
+  );
+}
+
+.book-cover-sheen {
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 34%,
+    rgba(0, 0, 0, 0) 58%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+}
+
+.book-fore-edge {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0%, rgba(255, 255, 255, 0.2) 12%, rgba(0, 0, 0, 0) 32%, rgba(0, 0, 0, 0.18) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #f7f1e5 0px,
+      #f7f1e5 1.4px,
+      #e2d8c5 1.4px,
+      #e2d8c5 2.4px,
+      #efe7d7 2.4px,
+      #efe7d7 3.4px
+    );
+}
+
+.book-bottom-edge {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(255, 255, 255, 0.14) 24%, rgba(0, 0, 0, 0.2) 100%),
+    repeating-linear-gradient(
+      180deg,
+      #f7f1e5 0px,
+      #f7f1e5 1.4px,
+      #e2d8c5 1.4px,
+      #e2d8c5 2.4px,
+      #eee5d4 2.4px,
+      #eee5d4 3.4px
+    );
+}
+
+/* Custom slim range slider for Profile concentric dial demo */
+.gani-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: var(--hairline);
+  border-radius: 999px;
+  outline: none;
+}
+
+.gani-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 2px solid var(--phone-bg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.gani-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.gani-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 2px solid var(--phone-bg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* Hide scrollbars inside phone preview containers while keeping smooth scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
