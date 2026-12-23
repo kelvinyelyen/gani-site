@@ -20,7 +20,7 @@ export function Navbar({ theme, onToggleTheme, onJoinWaitlist }: NavbarProps) {
           className="flex items-center gap-2.5 rounded-full py-1 pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]"
         >
           <GaniLogo className="h-[15px]" />
-          <span className="text-[15.5px] font-semibold leading-none tracking-[-0.025em] text-[var(--ink)]">
+          <span className="text-[16px] font-semibold leading-none tracking-[-0.03em] text-[var(--ink)]">
             Gánì
           </span>
         </a>

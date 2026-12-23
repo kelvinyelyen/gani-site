@@ -110,7 +110,7 @@ export function WaitlistSection({ confirmed, onSuccess }: WaitlistSectionProps) 
       className="border-t border-[var(--hairline)] bg-[var(--surface)] px-6 py-28 lg:py-36"
     >
       <div className="mx-auto max-w-xl text-center">
-        <h2 className="text-[clamp(1.85rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.035em] text-[var(--ink)]">
+        <h2 className="text-[clamp(2rem,3.8vw,2.95rem)] font-semibold leading-[1.06] tracking-[-0.038em] text-[var(--ink)]">
           Get early access.
         </h2>
 
@@ -262,7 +262,7 @@ export function WaitlistSection({ confirmed, onSuccess }: WaitlistSectionProps) 
                   maxLength={120}
                   value={currentBook}
                   onChange={(event) => setCurrentBook(event.target.value)}
-                  placeholder="e.g. Norwegian Wood, Pachinko"
+                  placeholder="e.g. The Stranger, The Dilemma of a Ghost, Things Fall Apart"
                   className="mt-2 w-full border-b border-[var(--hairline)] bg-transparent pb-3 text-[15px] text-[var(--ink)] placeholder:text-[var(--muted)]/60 transition-colors focus:border-[var(--ink)] focus:outline-none"
                 />
               </div>

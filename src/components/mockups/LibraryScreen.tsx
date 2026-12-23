@@ -219,7 +219,7 @@ export function LibraryScreen({
           <div className="flex h-48 flex-col items-center justify-center text-center">
             <p className="text-[14px] font-medium text-[var(--ink)]">No matches</p>
             <p className="mt-1 text-[11px] text-[var(--muted)]">
-              Try searching for Orwell, Murakami, or EPUB.
+              Try searching for Camus, Achebe, or Marcus Aurelius.
             </p>
           </div>
         ) : layout === 'list' ? (

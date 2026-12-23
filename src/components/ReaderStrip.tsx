@@ -102,7 +102,7 @@ export function ReaderStrip() {
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <p className="text-[13px] font-medium text-[var(--muted)]">Reader</p>
-            <h2 className="mt-2.5 text-[clamp(1.65rem,3vw,2.35rem)] font-medium leading-[1.12] tracking-[-0.032em] text-[var(--ink)]">
+            <h2 className="mt-2.5 text-[clamp(1.75rem,3.2vw,2.55rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--ink)]">
               Comfortable to read for hours.
             </h2>
           </div>
@@ -219,7 +219,7 @@ export function ReaderStrip() {
               key={feature.title}
               className="border-t border-[var(--hairline)] pt-6"
             >
-              <h3 className="text-[16px] font-medium leading-[1.3] tracking-[-0.02em] text-[var(--ink)]">
+              <h3 className="text-[17px] font-semibold leading-[1.25] tracking-[-0.025em] text-[var(--ink)]">
                 {feature.title}
               </h3>
               <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--muted)]">

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BOOKS, DEFAULT_BOOK_ID } from '../data/books';
+import { BOOKS } from '../data/books';
 import type { BookItem } from '../data/books';
 import type { Theme } from '../lib/theme';
 import { PhoneFrame } from './PhoneFrame';
@@ -13,6 +13,8 @@ import { ProfileScreen } from './mockups/ProfileScreen';
 interface AppShowcaseProps {
   theme: Theme;
   onToggleTheme: () => void;
+  activeBookId: string;
+  onSelectBookId: (bookId: string) => void;
 }
 
 const CHAPTERS: Array<{
@@ -44,12 +46,16 @@ const CHAPTERS: Array<{
   },
 ];
 
-export function AppShowcase({ theme, onToggleTheme }: AppShowcaseProps) {
+export function AppShowcase({
+  theme,
+  onToggleTheme,
+  activeBookId,
+  onSelectBookId,
+}: AppShowcaseProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const screenRef = useRef<HTMLDivElement | null>(null);
   const chapterRefs = useRef<Array<HTMLDivElement | null>>([]);
   const [activeTab, setActiveTab] = useState<PhoneTab>('reading');
-  const [activeBookId, setActiveBookId] = useState<string>(DEFAULT_BOOK_ID);
   const [searchOpen, setSearchOpen] = useState(false);
 
   const activeBook = BOOKS.find((b) => b.id === activeBookId) ?? BOOKS[0];
@@ -109,7 +115,7 @@ export function AppShowcase({ theme, onToggleTheme }: AppShowcaseProps) {
   };
 
   const handleSelectBook = (book: BookItem) => {
-    setActiveBookId(book.id);
+    onSelectBookId(book.id);
   };
 
   const handleContinueReading = () => {
@@ -128,7 +134,7 @@ export function AppShowcase({ theme, onToggleTheme }: AppShowcaseProps) {
         {/* Section header */}
         <div className="mb-14 max-w-xl lg:mb-20">
           <p className="text-[13px] font-medium text-[var(--muted)]">The app</p>
-          <h2 className="mt-2.5 text-[clamp(1.65rem,3vw,2.35rem)] font-medium leading-[1.12] tracking-[-0.032em] text-[var(--ink)]">
+          <h2 className="mt-2.5 text-[clamp(1.75rem,3.2vw,2.55rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--ink)]">
             Three screens, kept simple.
           </h2>
         </div>
@@ -161,7 +167,7 @@ export function AppShowcase({ theme, onToggleTheme }: AppShowcaseProps) {
               <p className="text-[13px] font-medium text-[var(--muted)]">
                 {activeChapter.label}
               </p>
-              <h3 className="mt-1.5 text-[22px] font-medium leading-[1.2] tracking-[-0.025em] text-[var(--ink)]">
+              <h3 className="mt-1.5 text-[23px] font-semibold leading-[1.16] tracking-[-0.03em] text-[var(--ink)]">
                 {activeChapter.title}
               </h3>
               <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--muted)]">
@@ -189,7 +195,7 @@ export function AppShowcase({ theme, onToggleTheme }: AppShowcaseProps) {
                     {chapter.label}
                   </p>
 
-                  <h3 className="mt-2.5 max-w-md text-[clamp(1.45rem,2.4vw,2rem)] font-medium leading-[1.15] tracking-[-0.03em] text-[var(--ink)]">
+                  <h3 className="mt-2.5 max-w-md text-[clamp(1.55rem,2.6vw,2.15rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-[var(--ink)]">
                     {chapter.title}
                   </h3>
 

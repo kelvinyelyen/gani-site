@@ -7,6 +7,7 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ReaderStrip } from './components/ReaderStrip';
 import { WaitlistSection } from './components/WaitlistSection';
+import { DEFAULT_BOOK_ID } from './data/books';
 import { useTheme } from './lib/theme';
 import type { WaitlistResult } from './lib/waitlist';
 
@@ -15,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const [waitlistConfirmed, setWaitlistConfirmed] = useState<WaitlistResult | null>(null);
+  const [activeBookId, setActiveBookId] = useState<string>(DEFAULT_BOOK_ID);
 
   useEffect(() => {
     let active = true;
@@ -41,6 +43,11 @@ export default function App() {
     }
   }, []);
 
+  const handleSelectHeroBook = useCallback((bookId: string) => {
+    setActiveBookId(bookId);
+    document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' });
+  }, []);
+
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       <Navbar
@@ -54,9 +61,15 @@ export default function App() {
           waitlistConfirmed={waitlistConfirmed}
           onWaitlistSuccess={setWaitlistConfirmed}
           onJumpToWaitlist={handleJumpToWaitlist}
+          onSelectHeroBook={handleSelectHeroBook}
         />
 
-        <AppShowcase theme={theme} onToggleTheme={toggleTheme} />
+        <AppShowcase
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          activeBookId={activeBookId}
+          onSelectBookId={setActiveBookId}
+        />
 
         <ReaderStrip />
 

@@ -13,7 +13,7 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
       <div className="mx-auto flex max-w-6xl flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2.5 sm:gap-3">
           <GaniLogo className="h-[15px]" />
-          <span className="text-[15px] font-semibold tracking-[-0.025em] text-[var(--ink)]">
+          <span className="text-[15.5px] font-semibold tracking-[-0.03em] text-[var(--ink)]">
             Gánì
           </span>
           <span className="hidden text-[var(--hairline)] sm:inline">|</span>
