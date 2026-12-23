@@ -125,46 +125,88 @@ export async function submitWaitlist(payload: WaitlistPayload): Promise<Waitlist
     };
   }
 
-  const endpoint = (import.meta.env.VITE_WAITLIST_ENDPOINT ?? '').trim();
-  const provider = (import.meta.env.VITE_WAITLIST_PROVIDER ?? 'custom').trim().toLowerCase();
+  const configuredEndpoint = (import.meta.env.VITE_WAITLIST_ENDPOINT ?? '').trim();
+  const endpoint =
+    configuredEndpoint.length > 0
+      ? configuredEndpoint
+      : import.meta.env.PROD
+        ? '/api/waitlist'
+        : '';
 
   if (endpoint.length > 0) {
-    // Enforce HTTPS strictly; fail closed otherwise.
-    if (!endpoint.startsWith('https://')) {
-      return {
-        ok: false,
-        status: 'error',
-        message: 'Unable to submit right now. Please try again later.',
-      };
+    // Allow same-origin relative API paths (/api/...) or strict HTTPS URLs only.
+    const isSameOriginPath = /^\/api\/[a-zA-Z0-9/_-]+$/.test(endpoint);
+    let targetUrl = endpoint;
+
+    if (!isSameOriginPath) {
+      let parsedUrl: URL;
+      try {
+        parsedUrl = new URL(endpoint);
+      } catch {
+        return {
+          ok: false,
+          status: 'error',
+          message: 'Unable to submit right now. Please try again later.',
+        };
+      }
+
+      if (parsedUrl.protocol !== 'https:') {
+        return {
+          ok: false,
+          status: 'error',
+          message: 'Unable to submit right now. Please try again later.',
+        };
+      }
+
+      targetUrl = parsedUrl.toString();
     }
 
-    const body =
-      provider === 'formspree'
-        ? { email, platform, currentBook }
-        : provider === 'supabase'
-          ? { email, platform, current_book: currentBook || null }
-          : { email, platform, currentBook: currentBook || null, source: 'gani-waitlist' };
-
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(targetUrl, {
         method: 'POST',
+        cache: 'no-store',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
-          'Cache-Control': 'no-store',
         },
-        body: JSON.stringify(body),
+        body: JSON.stringify({
+          email,
+          platform,
+          currentBook: currentBook || '',
+        }),
       });
+
+      let data: { ok?: boolean; status?: string; message?: string } | null = null;
+      try {
+        data = (await response.json()) as {
+          ok?: boolean;
+          status?: string;
+          message?: string;
+        };
+      } catch {
+        data = null;
+      }
 
       if (!response.ok) {
         return {
           ok: false,
           status: 'error',
-          message: 'Unable to reserve your spot right now. Please try again.',
+          message:
+            data?.message || 'Unable to reserve your spot right now. Please try again.',
         };
       }
 
       persistSessionHash(emailHash);
+
+      if (data?.status === 'duplicate') {
+        return {
+          ok: true,
+          status: 'duplicate',
+          maskedEmail,
+          message: data.message || 'This address is already on the waitlist.',
+        };
+      }
+
       return {
         ok: true,
         status: 'subscribed',
